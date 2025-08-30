@@ -4,11 +4,22 @@
 Write-Host "Fox Bot Management Tool - Deployment" -ForegroundColor Green
 Write-Host "=====================================" -ForegroundColor Green
 
-# Set environment variables
-$env:NETLIFY_AUTH_TOKEN = "nfp_WTRD7GQC35xkV7g3RkpmYMmKx4Ftxrfc2579"
-$env:NETLIFY_SITE_ID = "a8e3500a-a6f5-4951-901e-56da281f3285"
+# Check for required environment variables
+if (-not $env:NETLIFY_AUTH_TOKEN) {
+    Write-Host "ERROR: NETLIFY_AUTH_TOKEN environment variable not set!" -ForegroundColor Red
+    Write-Host "Please set it before running this script:" -ForegroundColor Yellow
+    Write-Host '$env:NETLIFY_AUTH_TOKEN = "your_token_here"' -ForegroundColor Cyan
+    exit 1
+}
 
-Write-Host "Environment variables set" -ForegroundColor Green
+if (-not $env:NETLIFY_SITE_ID) {
+    Write-Host "ERROR: NETLIFY_SITE_ID environment variable not set!" -ForegroundColor Red
+    Write-Host "Please set it before running this script:" -ForegroundColor Yellow
+    Write-Host '$env:NETLIFY_SITE_ID = "your_site_id_here"' -ForegroundColor Cyan
+    exit 1
+}
+
+Write-Host "Environment variables verified" -ForegroundColor Green
 
 # Build the project
 Write-Host "Building project..." -ForegroundColor Yellow

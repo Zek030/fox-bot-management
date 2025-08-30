@@ -5,11 +5,24 @@ REM Alternative zu PowerShell
 echo Fox Bot Management Tool - Deployment
 echo =====================================
 
-REM Set environment variables
-set NETLIFY_AUTH_TOKEN=nfp_WTRD7GQC35xkV7g3RkpmYMmKx4Ftxrfc2579
-set NETLIFY_SITE_ID=a8e3500a-a6f5-4951-901e-56da281f3285
+REM Check for required environment variables
+if "%NETLIFY_AUTH_TOKEN%"=="" (
+    echo ERROR: NETLIFY_AUTH_TOKEN environment variable not set!
+    echo Please set it before running this script:
+    echo set NETLIFY_AUTH_TOKEN=your_token_here
+    pause
+    exit /b 1
+)
 
-echo Environment variables set
+if "%NETLIFY_SITE_ID%"=="" (
+    echo ERROR: NETLIFY_SITE_ID environment variable not set!
+    echo Please set it before running this script:
+    echo set NETLIFY_SITE_ID=your_site_id_here
+    pause
+    exit /b 1
+)
+
+echo Environment variables verified
 
 REM Build the project
 echo Building project...
