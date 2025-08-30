@@ -1,0 +1,10 @@
+{
+  "short_name": "PremiumToolz",
+  "name": "Premium Toolz - Underground Marketing Berlin",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#2563EB",
+  "background_color": "#ffffff",
+  "description": "Premium Toolz Frontend",
+  "icons": []
+}
